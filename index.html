@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>马原习题 · 交互学习（第1—7章）</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:linear-gradient(145deg,#f5f0e7 0%,#e8dfd1 100%); font-family:'Segoe UI','Roboto','Noto Serif SC',serif; padding:2rem 1rem; display:flex; flex-direction:column; align-items:center; min-height:100vh; color:#2e241f; }
+.study-container { max-width:1000px; width:100%; background:#fffcf8; border-radius:36px; box-shadow:0 20px 40px rgba(0,0,0,.12); padding:2rem 2rem 2.5rem; border:1px solid #ebe1d4; }
+h1 { font-size:2.2rem; font-weight:600; color:#3e2c1e; text-align:center; border-bottom:3px double #c7b7a3; padding-bottom:.75rem; margin-bottom:1.8rem; }
+.chapter-section { margin-bottom:3rem; }
+.chapter-title { font-size:1.8rem; font-weight:600; color:#5d3e28; background:#f2ebe1; padding:.5rem 1.2rem; border-radius:40px; display:inline-block; margin-bottom:2rem; border-left:8px solid #b2906b; }
+.question-card { background:#fff; border-radius:24px; padding:1.5rem 1.8rem; margin-bottom:1.8rem; box-shadow:0 8px 16px -6px rgba(90,70,50,.12); border:1px solid #ece3d9; }
+.question-text { font-size:1.18rem; font-weight:600; line-height:1.5; margin-bottom:1rem; }
+.question-type-badge { display:inline-block; font-size:.7rem; background:#e5d8c8; color:#4d3522; padding:.2rem .8rem; border-radius:30px; margin-left:.8rem; }
+.options { display:flex; flex-direction:column; gap:.7rem; margin:1.2rem 0 .8rem; }
+.option-item { display:flex; gap:.75rem; background:#fcf9f5; padding:.75rem 1rem; border-radius:18px; border:1px solid #e4d9cd; cursor:pointer; }
+.option-item input { margin-top:.25rem; accent-color:#7b5e43; }
+.option-item label { font-size:1.05rem; line-height:1.5; cursor:pointer; flex:1; }
+.tf-options { display:flex; gap:2rem; margin:1rem 0 .5rem; }
+.tf-option { display:flex; align-items:center; gap:.6rem; background:#fcf9f5; padding:.7rem 1.5rem; border-radius:40px; border:1px solid #e4d9cd; cursor:pointer; }
+.action-row { display:flex; gap:1rem; margin-top:1.2rem; flex-wrap:wrap; }
+.check-btn { background:#7b5e43; color:#fff; font-weight:600; padding:.7rem 1.8rem; border-radius:40px; border:1px solid #94785d; cursor:pointer; }
+.reset-btn { background:transparent; border:1px solid #b8a28e; color:#5d4b3a; padding:.7rem 1.5rem; border-radius:40px; cursor:pointer; }
+.feedback { margin-top:1rem; padding:.9rem 1.2rem; border-radius:18px; background:#f6f1ea; border-left:6px solid #b2906b; display:none; }
+.feedback.show { display:block; }
+.feedback.correct { background:#e9f3e6; border-left-color:#5c8f5c; }
+.feedback.wrong { background:#fbeae9; border-left-color:#b35e5e; }
+.small-ref { font-size:.9rem; color:#6b5a4a; margin-top:.5rem; border-top:1px dashed #cbbaa7; padding-top:.5rem; font-style:italic; }
+.short-answer-input { width:100%; padding:1rem; border-radius:24px; border:1px solid #d6c9bb; font-family:inherit; min-height:100px; }
+.short-answer-feedback { margin-top:.8rem; background:#f6f1ea; border-radius:16px; padding:1rem 1.2rem; border-left:6px solid #b2906b; display:none; }
+.short-answer-feedback.show { display:block; }
+.footer-note { text-align:center; margin-top:2.5rem; color:#9e8b79; font-size:.85rem; border-top:1px solid #ddcfc0; padding-top:1.5rem; }
+</style>
+</head>
+<body>
+<div class="study-container">
+<h1>📖 马克思主义基本原理 · 习题精炼（第1—7章）</h1>
+
+<!-- ================= 第一章 ================= -->
+<div class="chapter-section">
+<div class="chapter-title">第一章 · 世界的物质性及发展规律</div>
+
+<div class="question-card">
+<div class="question-text">1. 马克思主义哲学认为世界统一于（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q1" value="A" id="q1a"><label for="q1a">A. 存在</label></div>
+<div class="option-item"><input type="radio" name="q1" value="B" id="q1b"><label for="q1b">B. 精神</label></div>
+<div class="option-item"><input type="radio" name="q1" value="C" id="q1c"><label for="q1c">C. 物质</label></div>
+<div class="option-item"><input type="radio" name="q1" value="D" id="q1d"><label for="q1d">D. 原子</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q1','C','fb1','世界的统一性在于它的物质性。P39')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q1','fb1')">重置</button></div>
+<div class="feedback" id="fb1"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. “狼孩”没有意识，这一事实说明（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q2" value="A" id="q2a"><label for="q2a">A. 意识是自然界长期发展的产物</label></div>
+<div class="option-item"><input type="radio" name="q2" value="B" id="q2b"><label for="q2b">B. 意识是人脑的机能</label></div>
+<div class="option-item"><input type="radio" name="q2" value="C" id="q2c"><label for="q2c">C. 意识是社会的产物</label></div>
+<div class="option-item"><input type="radio" name="q2" value="D" id="q2d"><label for="q2d">D. 意识是大脑对客观事物的反映</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q2','C','fb2','意识也是社会历史发展的产物。P33')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q2','fb2')">重置</button></div>
+<div class="feedback" id="fb2"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. “观念的东西不外是移入人的头脑并在人的头脑中改造过的物质的东西而已。”这句话是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q3" value="A" id="q3a"><label for="q3a">A. 庸俗唯物主义观点</label></div>
+<div class="option-item"><input type="radio" name="q3" value="B" id="q3b"><label for="q3b">B. 辩证唯物主义的观点</label></div>
+<div class="option-item"><input type="radio" name="q3" value="C" id="q3c"><label for="q3c">C. 客观唯心主义的观点</label></div>
+<div class="option-item"><input type="radio" name="q3" value="D" id="q3d"><label for="q3d">D. 形而上学唯物主义的观点</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q3','B','fb3','马克思指出：“观念的东西不外是移入人的头脑并在人的头脑中改造过的物质的东西而已。”P34')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q3','fb3')">重置</button></div>
+<div class="feedback" id="fb3"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 中国古代哲学家公孙龙“白马非马”之说的错误在于割裂了（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q4" value="A" id="q4a"><label for="q4a">A. 内因和外因的关系</label></div>
+<div class="option-item"><input type="radio" name="q4" value="B" id="q4b"><label for="q4b">B. 矛盾统一性和斗争性的关系</label></div>
+<div class="option-item"><input type="radio" name="q4" value="C" id="q4c"><label for="q4c">C. 矛盾主要方面和次要方面的关系</label></div>
+<div class="option-item"><input type="radio" name="q4" value="D" id="q4d"><label for="q4d">D. 矛盾的普遍性和特殊性的关系</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q4','D','fb4','矛盾的普遍性即共性，特殊性即个性，共性寓于个性之中。P47')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q4','fb4')">重置</button></div>
+<div class="feedback" id="fb4"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">5. 在生活和工作中，凡事要掌握分寸，坚持适度原则，防止“过”或“不及”。这在哲学上符合（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q5" value="A" id="q5a"><label for="q5a">A. 内因和外因关系的原理</label></div>
+<div class="option-item"><input type="radio" name="q5" value="B" id="q5b"><label for="q5b">B. 量变和质变关系的原理</label></div>
+<div class="option-item"><input type="radio" name="q5" value="C" id="q5c"><label for="q5c">C. 理论和实践相统一的原理</label></div>
+<div class="option-item"><input type="radio" name="q5" value="D" id="q5d"><label for="q5d">D. “两点论”和“重点论”相统一的原理</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q5','B','fb5','度这一哲学范畴启示我们，在认识和处理问题时要掌握适度原则。P48')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q5','fb5')">重置</button></div>
+<div class="feedback" id="fb5"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 下列属于辩证唯物主义物质观意义的有（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q6" value="A" id="q6a"><label for="q6a">A. 坚持了唯物主义一元论</label></div>
+<div class="option-item"><input type="checkbox" name="q6" value="B" id="q6b"><label for="q6b">B. 坚持了能动的反映论</label></div>
+<div class="option-item"><input type="checkbox" name="q6" value="C" id="q6c"><label for="q6c">C. 克服了形而上学唯物主义的缺陷</label></div>
+<div class="option-item"><input type="checkbox" name="q6" value="D" id="q6d"><label for="q6d">D. 体现了唯物主义自然观与历史观的统一</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q6',['A','B','C','D'],'fb6','马克思主义物质范畴的理论意义。P28-29')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q6','fb6')">重置</button></div>
+<div class="feedback" id="fb6"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 关于运动和静止的关系，说法正确的有（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q7" value="A" id="q7a"><label for="q7a">A. 运动是绝对的，静止是相对的</label></div>
+<div class="option-item"><input type="checkbox" name="q7" value="B" id="q7b"><label for="q7b">B. 静止是运动的特殊状态</label></div>
+<div class="option-item"><input type="checkbox" name="q7" value="C" id="q7c"><label for="q7c">C. 运动和静止相互依赖、相互渗透</label></div>
+<div class="option-item"><input type="checkbox" name="q7" value="D" id="q7d"><label for="q7d">D. 静止是绝对的，运动是相对的</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q7',['A','B','C'],'fb7','运动是绝对的，静止是相对的。P30')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q7','fb7')">重置</button></div>
+<div class="feedback" id="fb7"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 矛盾的同一性在事物发展中的作用包括（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q8" value="A" id="q8a"><label for="q8a">A. 使矛盾双方相互依存，为事物发展提供前提</label></div>
+<div class="option-item"><input type="checkbox" name="q8" value="B" id="q8b"><label for="q8b">B. 使矛盾双方相互吸收有利于自身的因素</label></div>
+<div class="option-item"><input type="checkbox" name="q8" value="C" id="q8c"><label for="q8c">C. 规定着事物发展的基本趋势</label></div>
+<div class="option-item"><input type="checkbox" name="q8" value="D" id="q8d"><label for="q8d">D. 推动矛盾双方的斗争和转化</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q8',['A','B','C'],'fb8','矛盾的同一性在事物发展中的作用。P45')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q8','fb8')">重置</button></div>
+<div class="feedback" id="fb8"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 意识能动性的主要表现有（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q9" value="A" id="q9a"><label for="q9a">A. 意识活动具有目的性和计划性</label></div>
+<div class="option-item"><input type="checkbox" name="q9" value="B" id="q9b"><label for="q9b">B. 意识活动具有创造性</label></div>
+<div class="option-item"><input type="checkbox" name="q9" value="C" id="q9c"><label for="q9c">C. 意识能影响人的生理活动</label></div>
+<div class="option-item"><input type="checkbox" name="q9" value="D" id="q9d"><label for="q9d">D. 意识能指导实践改造客观世界</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q9',['A','B','C','D'],'fb9','意识能动性的主要表现。P34')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q9','fb9')">重置</button></div>
+<div class="feedback" id="fb9"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 物质的根本属性是相对静止。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q10" value="true" id="q10t"><label for="q10t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q10" value="false" id="q10f"><label for="q10f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q10','false','fb10','物质的根本属性是运动。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q10','fb10')">重置</button></div>
+<div class="feedback" id="fb10"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 判断一个事物是新事物还是旧事物，取决于其形式的新旧与出现时间的先后。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q11" value="true" id="q11t"><label for="q11t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q11" value="false" id="q11f"><label for="q11f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q11','false','fb11','新事物是指合乎历史前进方向、具有远大前途的东西。P43')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q11','fb11')">重置</button></div>
+<div class="feedback" id="fb11"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 简述物质和运动的辩证关系。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa1"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa1','fb12','①物质离不开运动，物质的根本属性是运动，世界上不存在脱离运动的物质；②运动离不开物质，物质是运动的承担者，没有脱离物质的纯粹运动，二者不可分割。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa1','fb12')">清空</button></div>
+<div class="short-answer-feedback" id="fb12"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 简述矛盾的特殊性含义及具体表现。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa2"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa2','fb13','矛盾的特殊性是指具体事物的矛盾及每一侧面各有其特点。表现为：①不同事物的矛盾各有特点；②同一事物的矛盾在不同发展过程和阶段各有不同特点；③构成事物的诸多矛盾以及每一矛盾的不同方面各有不同的性质、地位和作用。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa2','fb13')">清空</button></div>
+<div class="short-answer-feedback" id="fb13"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 简述唯物辩证法中的范畴有哪些。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa3"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa3','fb14','唯物辩证法的基本范畴包括内容与形式、本质与现象、原因与结果、必然与偶然、现实与可能，它们从不同角度揭示了事物联系和发展的基本环节。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa3','fb14')">清空</button></div>
+<div class="short-answer-feedback" id="fb14"></div>
+</div>
+</div>
+
+<!-- ================= 第二章 ================= -->
+<div class="chapter-section">
+<div class="chapter-title">第二章 · 实践与认识及其发展规律</div>
+
+<div class="question-card">
+<div class="question-text">1. 实践的主体是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q12" value="A" id="q12a"><label for="q12a">A. 绝对精神</label></div>
+<div class="option-item"><input type="radio" name="q12" value="B" id="q12b"><label for="q12b">B. 具有一定的主体能力、从事现实社会实践活动的人</label></div>
+<div class="option-item"><input type="radio" name="q12" value="C" id="q12c"><label for="q12c">C. 人</label></div>
+<div class="option-item"><input type="radio" name="q12" value="D" id="q12d"><label for="q12d">D. 人的意识</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q12','B','fb15','实践主体是指具有一定的主体能力、从事现实社会实践活动的人。P76')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q12','fb15')">重置</button></div>
+<div class="feedback" id="fb15"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. “社会上一旦有技术上的需要，则这种需要会比十所大学更能把科学推向前进。”这说明（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q13" value="A" id="q13a"><label for="q13a">A. 实践是认识的来源</label></div>
+<div class="option-item"><input type="radio" name="q13" value="B" id="q13b"><label for="q13b">B. 技术推动了科学的发展</label></div>
+<div class="option-item"><input type="radio" name="q13" value="C" id="q13c"><label for="q13c">C. 实践是认识发展的动力</label></div>
+<div class="option-item"><input type="radio" name="q13" value="D" id="q13d"><label for="q13d">D. 科学进步是实践的目的</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q13','C','fb16','实践是认识发展的动力。P80')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q13','fb16')">重置</button></div>
+<div class="feedback" id="fb16"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 列宁提出的：“从物到感觉和思想”与“从思想和感觉到物”是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q14" value="A" id="q14a"><label for="q14a">A. 唯物主义认识论与唯心主义认识论的对立</label></div>
+<div class="option-item"><input type="radio" name="q14" value="B" id="q14b"><label for="q14b">B. 经验论与唯理论的对立</label></div>
+<div class="option-item"><input type="radio" name="q14" value="C" id="q14c"><label for="q14c">C. 反映论与先验论的对立</label></div>
+<div class="option-item"><input type="radio" name="q14" value="D" id="q14d"><label for="q14d">D. 可知论与不可知论的对立</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q14','A','fb17','两条根本对立的认识路线。P82')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q14','fb17')">重置</button></div>
+<div class="feedback" id="fb17"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 我们通过眼、耳、鼻、舌、身各种感官感觉到一个梨子的各种属性，在意识中把它们联系起来形成了关于这个梨子的感性形象，这种反映形式是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q15" value="A" id="q15a"><label for="q15a">A. 感觉</label></div>
+<div class="option-item"><input type="radio" name="q15" value="B" id="q15b"><label for="q15b">B. 知觉</label></div>
+<div class="option-item"><input type="radio" name="q15" value="C" id="q15c"><label for="q15c">C. 表象</label></div>
+<div class="option-item"><input type="radio" name="q15" value="D" id="q15d"><label for="q15d">D. 分析</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q15','B','fb18','知觉是人的感觉器官对客观事物外部特征的整体的反映。P85')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q15','fb18')">重置</button></div>
+<div class="feedback" id="fb18"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">5. 真理与谬误之间的相互关系是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q16" value="A" id="q16a"><label for="q16a">A. 在任何情况下都是绝对对立的</label></div>
+<div class="option-item"><input type="radio" name="q16" value="B" id="q16b"><label for="q16b">B. 没有相互转化的可能性</label></div>
+<div class="option-item"><input type="radio" name="q16" value="C" id="q16c"><label for="q16c">C. 在一定条件下可以互相转化</label></div>
+<div class="option-item"><input type="radio" name="q16" value="D" id="q16d"><label for="q16d">D. 两者之间没有原则区别</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q16','C','fb19','真理与谬误在一定条件下能够相互转化。P98')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q16','fb19')">重置</button></div>
+<div class="feedback" id="fb19"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 实践在认识中的决定作用表现在（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q17" value="A" id="q17a"><label for="q17a">A. 实践是认识的唯一来源</label></div>
+<div class="option-item"><input type="checkbox" name="q17" value="B" id="q17b"><label for="q17b">B. 实践是认识发展的动力</label></div>
+<div class="option-item"><input type="checkbox" name="q17" value="C" id="q17c"><label for="q17c">C. 实践是认识的目的</label></div>
+<div class="option-item"><input type="checkbox" name="q17" value="D" id="q17d"><label for="q17d">D. 实践是检验认识真理性的唯一标准</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q17',['A','B','C','D'],'fb20','实践对认识的决定作用四个方面。P80-81')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q17','fb20')">重置</button></div>
+<div class="feedback" id="fb20"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. “感觉到了的东西，我们不能立刻理解它，只有理解了的东西，才能更深刻地感觉它”，这一观点说明（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q18" value="A" id="q18a"><label for="q18a">A. 感性认识对于认识事物的本质没有任何帮助</label></div>
+<div class="option-item"><input type="checkbox" name="q18" value="B" id="q18b"><label for="q18b">B. 感性认识具有局限性，有待于上升为理性认识</label></div>
+<div class="option-item"><input type="checkbox" name="q18" value="C" id="q18c"><label for="q18c">C. 感性认识是认识的初级阶段，理性认识是认识的高级阶段</label></div>
+<div class="option-item"><input type="checkbox" name="q18" value="D" id="q18d"><label for="q18d">D. 感性认识和理性认识是相互依存和渗透的</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q18',['B','C','D'],'fb21','感性认识与理性认识的辩证关系。P85-86')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q18','fb21')">重置</button></div>
+<div class="feedback" id="fb21"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 价值的特性是（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q19" value="A" id="q19a"><label for="q19a">A. 客观性</label></div>
+<div class="option-item"><input type="checkbox" name="q19" value="B" id="q19b"><label for="q19b">B. 主体性</label></div>
+<div class="option-item"><input type="checkbox" name="q19" value="C" id="q19c"><label for="q19c">C. 社会历史性</label></div>
+<div class="option-item"><input type="checkbox" name="q19" value="D" id="q19d"><label for="q19d">D. 多维性</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q19',['A','B','C','D'],'fb22','价值具有主体性、客观性、多维性和社会历史性。P104')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q19','fb22')">重置</button></div>
+<div class="feedback" id="fb22"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 人类在客观世界面前所处的两种不同的社会活动状态是（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q20" value="A" id="q20a"><label for="q20a">A. 必然</label></div>
+<div class="option-item"><input type="checkbox" name="q20" value="B" id="q20b"><label for="q20b">B. 必然王国</label></div>
+<div class="option-item"><input type="checkbox" name="q20" value="C" id="q20c"><label for="q20c">C. 自由</label></div>
+<div class="option-item"><input type="checkbox" name="q20" value="D" id="q20d"><label for="q20d">D. 自由王国</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q20',['B','D'],'fb23','从必然王国走向自由王国。P111')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q20','fb23')">重置</button></div>
+<div class="feedback" id="fb23"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 实践的客体是客观物质世界。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q21" value="true" id="q21t"><label for="q21t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q21" value="false" id="q21f"><label for="q21f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q21','false','fb24','实践客体与客观存在的事物不完全等同。P76')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q21','fb24')">重置</button></div>
+<div class="feedback" id="fb24"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 真理的绝对性是指它的客观性。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q22" value="true" id="q22t"><label for="q22t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q22" value="false" id="q22f"><label for="q22f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q22','true','fb25','承认了真理的客观性也就是承认了真理的绝对性。P95')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q22','fb25')">重置</button></div>
+<div class="feedback" id="fb25"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 简述感性认识与理性认识的辩证关系。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa4"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa4','fb26','感性认识和理性认识的关系是辩证统一的。第一，理性认识依赖于感性认识。第二，感性认识有待于发展和深化为理性认识。第三，感性认识和理性认识相互渗透、相互包含。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa4','fb26')">清空</button></div>
+<div class="short-answer-feedback" id="fb26"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 简述真理与谬误的关系。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa5"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa5','fb27','真理和谬误既对立又统一。第一，真理与谬误相互对立。第二，真理与谬误的对立又是相对的，它们在一定条件下能够相互转化。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa5','fb27')">清空</button></div>
+<div class="short-answer-feedback" id="fb27"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 简述价值评价及其特点。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa6"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa6','fb28','价值评价是主体对客体的价值以及价值大小所作的评判或判断。特点：①以主客体之间的价值关系为认识对象；②评价结果与评价主体直接相关；③评价结果的正确与否依赖于对客体状况和主体需要的认识；④价值评价有科学与非科学之别。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa6','fb28')">清空</button></div>
+<div class="short-answer-feedback" id="fb28"></div>
+</div>
+</div>
+
+<!-- ================= 第三章 ================= -->
+<div class="chapter-section">
+<div class="chapter-title">第三章 · 人类社会及其发展规律</div>
+
+<div class="question-card">
+<div class="question-text">1. 人类社会历史发展的决定力量是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q23" value="A" id="q23a"><label for="q23a">A. 生产方式</label></div>
+<div class="option-item"><input type="radio" name="q23" value="B" id="q23b"><label for="q23b">B. 地理条件</label></div>
+<div class="option-item"><input type="radio" name="q23" value="C" id="q23c"><label for="q23c">C. 社会意识</label></div>
+<div class="option-item"><input type="radio" name="q23" value="D" id="q23d"><label for="q23d">D. 人口因素</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q23','A','fb29','生产方式是社会存在和发展的决定力量。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q23','fb29')">重置</button></div>
+<div class="feedback" id="fb29"></div>
+</div>
+</div>
+
+<!-- ================= 第四章 ================= -->
+<div class="chapter-section">
+<div class="chapter-title">第四章 · 资本主义的本质及规律</div>
+
+<div class="question-card">
+<div class="question-text">1. 私有制商品经济的基本矛盾是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q24" value="A" id="q24a"><label for="q24a">A. 使用价值和价值的矛盾</label></div>
+<div class="option-item"><input type="radio" name="q24" value="B" id="q24b"><label for="q24b">B. 具体劳动和抽象劳动的矛盾</label></div>
+<div class="option-item"><input type="radio" name="q24" value="C" id="q24c"><label for="q24c">C. 私人劳动和社会劳动的矛盾</label></div>
+<div class="option-item"><input type="radio" name="q24" value="D" id="q24d"><label for="q24d">D. 个别劳动时间和社会必要劳动时间的矛盾</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q24','C','fb30','私人劳动和社会劳动的矛盾是基本矛盾。P191')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q24','fb30')">重置</button></div>
+<div class="feedback" id="fb30"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 货币转化为资本的决定性条件是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q25" value="A" id="q25a"><label for="q25a">A. 劳动产品成为商品</label></div>
+<div class="option-item"><input type="radio" name="q25" value="B" id="q25b"><label for="q25b">B. 劳动力成为商品</label></div>
+<div class="option-item"><input type="radio" name="q25" value="C" id="q25c"><label for="q25c">C. 生产资料成为商品</label></div>
+<div class="option-item"><input type="radio" name="q25" value="D" id="q25d"><label for="q25d">D. 货币实现流通</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q25','B','fb31','劳动力成为商品是货币转化为资本的决定性条件。P204')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q25','fb31')">重置</button></div>
+<div class="feedback" id="fb31"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 资本主义生产方式的绝对规律是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q26" value="A" id="q26a"><label for="q26a">A. 商品交换</label></div>
+<div class="option-item"><input type="radio" name="q26" value="B" id="q26b"><label for="q26b">B. 生产剩余价值</label></div>
+<div class="option-item"><input type="radio" name="q26" value="C" id="q26c"><label for="q26c">C. 资本原始积累</label></div>
+<div class="option-item"><input type="radio" name="q26" value="D" id="q26d"><label for="q26d">D. 市场自由竞争</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q26','B','fb32','生产剩余价值是资本主义生产方式的绝对规律。P206')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q26','fb32')">重置</button></div>
+<div class="feedback" id="fb32"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 资本主义经济危机爆发的根本原因是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q27" value="A" id="q27a"><label for="q27a">A. 社会消费不足</label></div>
+<div class="option-item"><input type="radio" name="q27" value="B" id="q27b"><label for="q27b">B. 资本主义的基本矛盾</label></div>
+<div class="option-item"><input type="radio" name="q27" value="C" id="q27c"><label for="q27c">C. 生产与消费的矛盾</label></div>
+<div class="option-item"><input type="radio" name="q27" value="D" id="q27d"><label for="q27d">D. 固定资本更新</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q27','B','fb33','资本主义的基本矛盾是经济危机爆发的根本原因。P222')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q27','fb33')">重置</button></div>
+<div class="feedback" id="fb33"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">5. 资本主义国家的实质是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q28" value="A" id="q28a"><label for="q28a">A. 全民意志的代表</label></div>
+<div class="option-item"><input type="radio" name="q28" value="B" id="q28b"><label for="q28b">B. 资产阶级进行阶级统治的工具</label></div>
+<div class="option-item"><input type="radio" name="q28" value="C" id="q28c"><label for="q28c">C. 维护全体社会成员利益的公共机构</label></div>
+<div class="option-item"><input type="radio" name="q28" value="D" id="q28d"><label for="q28d">D. 调和各阶级利益的中立机关</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q28','B','fb34','资本主义国家的实质是资产阶级进行阶级统治的工具。P226')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q28','fb34')">重置</button></div>
+<div class="feedback" id="fb34"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 商品的二因素包括（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q29" value="A" id="q29a"><label for="q29a">A. 使用价值</label></div>
+<div class="option-item"><input type="checkbox" name="q29" value="B" id="q29b"><label for="q29b">B. 交换</label></div>
+<div class="option-item"><input type="checkbox" name="q29" value="C" id="q29c"><label for="q29c">C. 价值</label></div>
+<div class="option-item"><input type="checkbox" name="q29" value="D" id="q29d"><label for="q29d">D. 分配</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q29',['A','C'],'fb35','商品的二因素是使用价值和价值。P184')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q29','fb35')">重置</button></div>
+<div class="feedback" id="fb35"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 价值规律的主要作用表现在（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q30" value="A" id="q30a"><label for="q30a">A. 自发调节生产资料和劳动力在各生产部门的分配</label></div>
+<div class="option-item"><input type="checkbox" name="q30" value="B" id="q30b"><label for="q30b">B. 自发刺激社会生产力的发展</label></div>
+<div class="option-item"><input type="checkbox" name="q30" value="C" id="q30c"><label for="q30c">C. 自发调节社会收入的分配</label></div>
+<div class="option-item"><input type="checkbox" name="q30" value="D" id="q30d"><label for="q30d">D. 消除商品经济中的贫富分化</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q30',['A','B','C'],'fb36','价值规律的主要作用。P189-190')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q30','fb36')">重置</button></div>
+<div class="feedback" id="fb36"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 剩余价值生产的两种基本方法是（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q31" value="A" id="q31a"><label for="q31a">A. 绝对剩余价值生产</label></div>
+<div class="option-item"><input type="checkbox" name="q31" value="B" id="q31b"><label for="q31b">B. 相对剩余价值生产</label></div>
+<div class="option-item"><input type="checkbox" name="q31" value="C" id="q31c"><label for="q31c">C. 超额剩余价值生产</label></div>
+<div class="option-item"><input type="checkbox" name="q31" value="D" id="q31d"><label for="q31d">D. 垄断剩余价值生产</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q31',['A','B'],'fb37','剩余价值生产的两种基本方法。P208-210')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q31','fb37')">重置</button></div>
+<div class="feedback" id="fb37"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 资本主义意识形态的本质是（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q32" value="A" id="q32a"><label for="q32a">A. 资本主义社会条件下的观念上层建筑</label></div>
+<div class="option-item"><input type="checkbox" name="q32" value="B" id="q32b"><label for="q32b">B. 为资本主义经济基础服务</label></div>
+<div class="option-item"><input type="checkbox" name="q32" value="C" id="q32c"><label for="q32c">C. 资产阶级的阶级意识的集中体现</label></div>
+<div class="option-item"><input type="checkbox" name="q32" value="D" id="q32d"><label for="q32d">D. 代表全体社会民众共同思想</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q32',['A','B','C'],'fb38','资本主义意识形态的本质。P233-234')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q32','fb38')">重置</button></div>
+<div class="feedback" id="fb38"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. “有使用价值的物品一定是商品。”<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q33" value="true" id="q33t"><label for="q33t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q33" value="false" id="q33f"><label for="q33f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q33','false','fb39','有使用价值的物品不一定是商品。P184')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q33','fb39')">重置</button></div>
+<div class="feedback" id="fb39"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. “资本主义民主是超阶级的全民民主。”<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q34" value="true" id="q34t"><label for="q34t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q34" value="false" id="q34f"><label for="q34f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q34','false','fb40','资本主义民主是金钱操纵下的民主。P227-228')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q34','fb40')">重置</button></div>
+<div class="feedback" id="fb40"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 简述价值规律的内容及其表现形式。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa7"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa7','fb41','商品的价值量由生产商品的社会必要劳动时间决定，商品交换以价值量为基础，按照等价交换的原则进行。价值规律的表现形式是，商品的价格围绕商品的价值自发波动。P189')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa7','fb41')">清空</button></div>
+<div class="short-answer-feedback" id="fb41"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 简述劳动力的价值。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa8"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa8','fb42','劳动力的价值，是由生产、发展、维持和延续劳动力所必需的生活资料的价值决定的。包括三个部分：维持劳动者本人生存所必需的生活资料的价值；维持劳动者家属生存所必需的生活资料的价值；劳动者接受教育和训练所支出的费用。P205')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa8','fb42')">清空</button></div>
+<div class="short-answer-feedback" id="fb42"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 如何认识资本主义政治制度的局限性？<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa9"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa9','fb43','资本主义民主是金钱操纵下的民主，实际是资产阶级精英统治；法律名义上的平等掩盖着事实上的不平等；政党制度是维护资产阶级利益的政治制度；政党恶斗掣肘，决策效率低下，激化社会矛盾。P230')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa9','fb43')">清空</button></div>
+<div class="short-answer-feedback" id="fb43"></div>
+</div>
+</div>
+
+<!-- ================= 第五章 ================= -->
+<div class="chapter-section">
+<div class="chapter-title">第五章 · 资本主义的发展及其趋势</div>
+
+<div class="question-card">
+<div class="question-text">1. 私人垄断资本主义形成的基础是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q35" value="A" id="q35a"><label for="q35a">A. 生产集中和资本集中</label></div>
+<div class="option-item"><input type="radio" name="q35" value="B" id="q35b"><label for="q35b">B. 垄断组织</label></div>
+<div class="option-item"><input type="radio" name="q35" value="C" id="q35c"><label for="q35c">C. 金融资本</label></div>
+<div class="option-item"><input type="radio" name="q35" value="D" id="q35d"><label for="q35d">D. 国家垄断资本主义</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q35','A','fb44','私人垄断资本主义是在生产集中和资本集中的基础上形成的。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q35','fb44')">重置</button></div>
+<div class="feedback" id="fb44"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 垄断条件下的竞争与自由竞争相比，最主要的区别是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q36" value="A" id="q36a"><label for="q36a">A. 竞争的规模更大</label></div>
+<div class="option-item"><input type="radio" name="q36" value="B" id="q36b"><label for="q36b">B. 竞争目的是为获取高额垄断利润并不断巩固和扩大垄断地位</label></div>
+<div class="option-item"><input type="radio" name="q36" value="C" id="q36c"><label for="q36c">C. 竞争手段更加隐蔽</label></div>
+<div class="option-item"><input type="radio" name="q36" value="D" id="q36d"><label for="q36d">D. 竞争范围更加广泛</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q36','B','fb45','在竞争目的上，垄断条件下的竞争为获取高额垄断利润。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q36','fb45')">重置</button></div>
+<div class="feedback" id="fb45"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 国家垄断资本主义的实质是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q37" value="A" id="q37a"><label for="q37a">A. 资产阶级国家力量同垄断组织力量结合在一起的垄断资本主义</label></div>
+<div class="option-item"><input type="radio" name="q37" value="B" id="q37b"><label for="q37b">B. 具有社会主义性质的垄断资本主义</label></div>
+<div class="option-item"><input type="radio" name="q37" value="C" id="q37c"><label for="q37c">C. 能够消除资本主义基本矛盾的资本主义</label></div>
+<div class="option-item"><input type="radio" name="q37" value="D" id="q37d"><label for="q37d">D. 私人垄断资本为维护自身利益而采取的独立形式</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q37','A','fb46','国家垄断资本主义在本质上是资产阶级国家力量同垄断组织力量结合在一起的垄断资本主义。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q37','fb46')">重置</button></div>
+<div class="feedback" id="fb46"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 关于垄断价格，下列表述正确的是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q38" value="A" id="q38a"><label for="q38a">A. 垄断价格背离生产价格和价值，因而否定了价值规律</label></div>
+<div class="option-item"><input type="radio" name="q38" value="B" id="q38b"><label for="q38b">B. 垄断价格既不能增加也不能减少整个社会所生产的价值总量，只是对商品价值和剩余价值作了有利于垄断资本的再分配</label></div>
+<div class="option-item"><input type="radio" name="q38" value="C" id="q38c"><label for="q38c">C. 垄断价格必然导致整个社会商品价值总量的减少</label></div>
+<div class="option-item"><input type="radio" name="q38" value="D" id="q38d"><label for="q38d">D. 垄断价格是价值规律在自由竞争阶段作用的具体体现</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q38','B','fb47','垄断价格的产生没有否定价值规律。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q38','fb47')">重置</button></div>
+<div class="feedback" id="fb47"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">5. 法人资本所有制的主要特点是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q39" value="A" id="q39a"><label for="q39a">A. 资本占有主体多元化，资本的使用具有整体性</label></div>
+<div class="option-item"><input type="radio" name="q39" value="B" id="q39b"><label for="q39b">B. 各类法人取代个人或家族股东成为企业的主要出资人，公司资本的所有权与控制权重新趋于合一</label></div>
+<div class="option-item"><input type="radio" name="q39" value="C" id="q39c"><label for="q39c">C. 国家作为出资人拥有国有企业的所有权和控制权</label></div>
+<div class="option-item"><input type="radio" name="q39" value="D" id="q39d"><label for="q39d">D. 生产资料经济上的所有权与法律上的所有权相分离</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q39','B','fb48','法人资本所有制主要特点是各类法人取代个人或家族股东成为企业的主要出资人。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q39','fb48')">重置</button></div>
+<div class="feedback" id="fb48"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 垄断产生的原因包括（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q40" value="A" id="q40a"><label for="q40a">A. 生产集中发展到相当高的程度，极少数企业联合起来操纵和控制本部门的生产和销售</label></div>
+<div class="option-item"><input type="checkbox" name="q40" value="B" id="q40b"><label for="q40b">B. 企业规模巨大，形成对竞争的限制</label></div>
+<div class="option-item"><input type="checkbox" name="q40" value="C" id="q40c"><label for="q40c">C. 激烈的竞争给竞争各方带来的损失越来越严重，为避免两败俱伤企业之间达成妥协</label></div>
+<div class="option-item"><input type="checkbox" name="q40" value="D" id="q40d"><label for="q40d">D. 自由竞争在垄断产生以后已经不复存在</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q40',['A','B','C'],'fb49','垄断产生的三个原因。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q40','fb49')">重置</button></div>
+<div class="feedback" id="fb49"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 垄断资本获取高额垄断利润的来源包括（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q41" value="A" id="q41a"><label for="q41a">A. 通过加强对本国无产阶级和其他劳动人民剥削的加强获得更多利润</label></div>
+<div class="option-item"><input type="checkbox" name="q41" value="B" id="q41b"><label for="q41b">B. 通过垄断高价和垄断低价控制市场，获得其他企业特别是非垄断企业的利润</label></div>
+<div class="option-item"><input type="checkbox" name="q41" value="C" id="q41c"><label for="q41c">C. 通过加强对其他国家劳动人民的剥削和掠夺从国外获取利润</label></div>
+<div class="option-item"><input type="checkbox" name="q41" value="D" id="q41d"><label for="q41d">D. 通过资本主义国家政权进行有利于垄断资本的再分配</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q41',['A','B','C','D'],'fb50','垄断利润的四个来源。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q41','fb50')">重置</button></div>
+<div class="feedback" id="fb50"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 经济全球化的表现包括（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q42" value="A" id="q42a"><label for="q42a">A. 生产全球化</label></div>
+<div class="option-item"><input type="checkbox" name="q42" value="B" id="q42b"><label for="q42b">B. 贸易全球化</label></div>
+<div class="option-item"><input type="checkbox" name="q42" value="C" id="q42c"><label for="q42c">C. 金融全球化</label></div>
+<div class="option-item"><input type="checkbox" name="q42" value="D" id="q42d"><label for="q42d">D. 政治全球化</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q42',['A','B','C'],'fb51','经济全球化的表现：生产全球化、贸易全球化、金融全球化。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q42','fb51')">重置</button></div>
+<div class="feedback" id="fb51"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 资本主义必然被社会主义所代替的历史必然性，依据包括（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q43" value="A" id="q43a"><label for="q43a">A. 资本主义基本矛盾“包含着现代的一切冲突的萌芽”</label></div>
+<div class="option-item"><input type="checkbox" name="q43" value="B" id="q43b"><label for="q43b">B. 资本积累推动资本主义基本矛盾不断激化并最终否定资本主义自身</label></div>
+<div class="option-item"><input type="checkbox" name="q43" value="C" id="q43c"><label for="q43c">C. 国家垄断资本主义是资本社会化的更高形式，将成为社会主义的前奏</label></div>
+<div class="option-item"><input type="checkbox" name="q43" value="D" id="q43d"><label for="q43d">D. 资本主义社会存在着资产阶级和无产阶级两大阶级之间的矛盾和斗争</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q43',['A','B','C','D'],'fb52','资本主义必然被社会主义所代替的四个依据。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q43','fb52')">重置</button></div>
+<div class="feedback" id="fb52"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 垄断的产生消除了竞争。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q44" value="true" id="q44t"><label for="q44t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q44" value="false" id="q44f"><label for="q44f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q44','false','fb53','垄断并不能消除竞争，反而使竞争更加复杂和激烈。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q44','fb53')">重置</button></div>
+<div class="feedback" id="fb53"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 国家垄断资本主义是社会主义的最充分的物质准备，是社会主义的前奏。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q45" value="true" id="q45t"><label for="q45t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q45" value="false" id="q45f"><label for="q45f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q45','true','fb54','列宁指出：“国家垄断资本主义是社会主义的最充分的物质准备，是社会主义的前阶。”')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q45','fb54')">重置</button></div>
+<div class="feedback" id="fb54"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 简述国家垄断资本主义的积极作用。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa10"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa10','fb55','首先，在一定程度上有利于社会生产力的发展；其次，在一定范围内突破了私人垄断资本的狭隘界限，有利于缓解资本主义生产的无政府状态；再次，通过国家的收入再分配手段，劳动人民生活水平有所改善和提高；最后，加快了这些国家国民经济的现代化进程。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa10','fb55')">清空</button></div>
+<div class="short-answer-feedback" id="fb55"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 简述经济全球化的动因。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa11"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa11','fb56','一是科学技术和生产力的发展为经济全球化提供了坚实的物质基础和根本的推动力；二是跨国公司的发展为经济全球化提供了适宜的企业组织形式；三是各国经济体制的变革和国际经济组织的发展是经济全球化的体制与组织保障。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa11','fb56')">清空</button></div>
+<div class="short-answer-feedback" id="fb56"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 简述资本主义的局限性。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa12"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa12','fb57','第一，资本主义的基本矛盾阻碍社会生产力的发展；第二，资本主义制度下财富占有两极分化，引发经济危机；第三，资产阶级支配和控制资本主义经济和政治的发展和运行，不断激化社会矛盾和冲突。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa12','fb57')">清空</button></div>
+<div class="short-answer-feedback" id="fb57"></div>
+</div>
+</div>
+
+<!-- ================= 第六章 ================= -->
+<div class="chapter-section">
+<div class="chapter-title">第六章 · 社会主义的发展及其规律</div>
+
+<div class="question-card">
+<div class="question-text">1. 空想社会主义产生于（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q46" value="A" id="q46a"><label for="q46a">A. 15世纪</label></div>
+<div class="option-item"><input type="radio" name="q46" value="B" id="q46b"><label for="q46b">B. 16世纪</label></div>
+<div class="option-item"><input type="radio" name="q46" value="C" id="q46c"><label for="q46c">C. 17世纪</label></div>
+<div class="option-item"><input type="radio" name="q46" value="D" id="q46d"><label for="q46d">D. 18世纪</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q46','B','fb58','空想社会主义产生于16世纪初。P283')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q46','fb58')">重置</button></div>
+<div class="feedback" id="fb58"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 空想社会主义的开山之作是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q47" value="A" id="q47a"><label for="q47a">A. 《乌托邦》</label></div>
+<div class="option-item"><input type="radio" name="q47" value="B" id="q47b"><label for="q47b">B. 《太阳城》</label></div>
+<div class="option-item"><input type="radio" name="q47" value="C" id="q47c"><label for="q47c">C. 《自然法典》</label></div>
+<div class="option-item"><input type="radio" name="q47" value="D" id="q47d"><label for="q47d">D. 《论法制或法律的原则》</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q47','A','fb59','空想社会主义的开山之作是1516年英国人托马斯·莫尔所著《乌托邦》。P283')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q47','fb59')">重置</button></div>
+<div class="feedback" id="fb59"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 无产阶级夺取政权的第一次伟大尝试是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q48" value="A" id="q48a"><label for="q48a">A. 苏维埃俄国的建立</label></div>
+<div class="option-item"><input type="radio" name="q48" value="B" id="q48b"><label for="q48b">B. 五四运动</label></div>
+<div class="option-item"><input type="radio" name="q48" value="C" id="q48c"><label for="q48c">C. 巴黎公社革命</label></div>
+<div class="option-item"><input type="radio" name="q48" value="D" id="q48d"><label for="q48d">D. 辛亥革命</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q48','C','fb60','1871年爆发的巴黎公社革命，是无产阶级夺取政权的第一次伟大尝试。P286')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q48','fb60')">重置</button></div>
+<div class="feedback" id="fb60"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 科学社会主义的核心命题是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q49" value="A" id="q49a"><label for="q49a">A. 马克思主义</label></div>
+<div class="option-item"><input type="radio" name="q49" value="B" id="q49b"><label for="q49b">B. 社会主义</label></div>
+<div class="option-item"><input type="radio" name="q49" value="C" id="q49c"><label for="q49c">C. 共产主义</label></div>
+<div class="option-item"><input type="radio" name="q49" value="D" id="q49d"><label for="q49d">D. 资本主义必然灭亡，社会主义必然胜利</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q49','D','fb61','资本主义必然灭亡，社会主义必然胜利是科学社会主义的核心命题。P298')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q49','fb61')">重置</button></div>
+<div class="feedback" id="fb61"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">5. 社会主义在个人消费品分配上实行（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q50" value="A" id="q50a"><label for="q50a">A. 按资分配</label></div>
+<div class="option-item"><input type="radio" name="q50" value="B" id="q50b"><label for="q50b">B. 按劳分配</label></div>
+<div class="option-item"><input type="radio" name="q50" value="C" id="q50c"><label for="q50c">C. 按需分配</label></div>
+<div class="option-item"><input type="radio" name="q50" value="D" id="q50d"><label for="q50d">D. 自由分配</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q50','B','fb62','社会主义社会要实行按劳分配的制度。P302')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q50','fb62')">重置</button></div>
+<div class="feedback" id="fb62"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 19世纪空想社会主义学说的代表人物包括（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q51" value="A" id="q51a"><label for="q51a">A. 恩格斯</label></div>
+<div class="option-item"><input type="checkbox" name="q51" value="B" id="q51b"><label for="q51b">B. 圣西门</label></div>
+<div class="option-item"><input type="checkbox" name="q51" value="C" id="q51c"><label for="q51c">C. 傅立叶</label></div>
+<div class="option-item"><input type="checkbox" name="q51" value="D" id="q51d"><label for="q51d">D. 欧文</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q51',['B','C','D'],'fb63','19世纪空想社会主义代表人物：圣西门、傅里叶、欧文。P283')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q51','fb63')">重置</button></div>
+<div class="feedback" id="fb63"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 马克思、恩格斯适应社会的需要，在新的历史条件下创立和发展了（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q52" value="A" id="q52a"><label for="q52a">A. 唯物辩证法</label></div>
+<div class="option-item"><input type="checkbox" name="q52" value="B" id="q52b"><label for="q52b">B. 科学社会主义</label></div>
+<div class="option-item"><input type="checkbox" name="q52" value="C" id="q52c"><label for="q52c">C. 唯物史观</label></div>
+<div class="option-item"><input type="checkbox" name="q52" value="D" id="q52d"><label for="q52d">D. 剩余价值学说</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q52',['C','D'],'fb64','马克思、恩格斯创立和发展了唯物史观和剩余价值学说。P285')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q52','fb64')">重置</button></div>
+<div class="feedback" id="fb64"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 中华优秀传统文化是中华文明的智慧结晶和精华所在，是中国人民在世界文化激荡中站稳脚跟的根基。其中蕴含了（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q53" value="A" id="q53a"><label for="q53a">A. 天下为公，民为邦本，为政以德</label></div>
+<div class="option-item"><input type="checkbox" name="q53" value="B" id="q53b"><label for="q53b">B. 革故鼎新，任人唯贤，天人合一</label></div>
+<div class="option-item"><input type="checkbox" name="q53" value="C" id="q53c"><label for="q53c">C. 自强不息，厚德载物</label></div>
+<div class="option-item"><input type="checkbox" name="q53" value="D" id="q53d"><label for="q53d">D. 讲信修睦，亲人善邻</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q53',['A','B','C','D'],'fb65','中华优秀传统文化的精华。P309')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q53','fb65')">重置</button></div>
+<div class="feedback" id="fb65"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 十月革命是无产阶级夺取政权的第一次伟大尝试。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q54" value="true" id="q54t"><label for="q54t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q54" value="false" id="q54f"><label for="q54f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q54','false','fb66','1871年爆发的巴黎公社是无产阶级夺取政权的第一次伟大尝试。P286')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q54','fb66')">重置</button></div>
+<div class="feedback" id="fb66"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 社会主义国家根据本国基本国情和所处的时代背景，选择相适合的社会主义发展道路。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q55" value="true" id="q55t"><label for="q55t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q55" value="false" id="q55f"><label for="q55f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q55','true','fb67','社会主义国家根据本国基本国情和所处的时代背景选择相适合的社会主义发展道路。P314')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q55','fb67')">重置</button></div>
+<div class="feedback" id="fb67"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 简述科学社会主义基本原则的主要内容。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa13"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa13','fb68','①资本主义必然灭亡，社会主义必然胜利；②资产阶级是最先进、最革命的阶级，肩负着推翻资本主义旧世界、建立社会主义和共产主义新世界的历史使命；③无产阶级革命是无产阶级进行斗争的最高形式，以建立无产阶级专政的国家政权为目的。P298')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa13','fb68')">清空</button></div>
+<div class="short-answer-feedback" id="fb68"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 为什么说中国特色社会主义既坚持了科学社会主义基本原则，又具有鲜明的民族特色和时代特色？<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa14"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa14','fb69','①坚持将马克思主义基本原理同中国具体实际相结合；②坚持将马克思主义基本原理同中华优秀传统文化相结合。P309')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa14','fb69')">清空</button></div>
+<div class="short-answer-feedback" id="fb69"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 简述社会主义发展道路多样性的原因。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa15"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa15','fb70','第一，各个国家的生产力发展状况和社会发展阶段决定了社会主义发展道路具有不同的特点。第二，历史文化传统的差异性是造成不同社会主义国家发展道路多样性的重要条件。第三，时代和实践的不断发展是造成社会主义发展道路多样性的现实原因。P315')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa15','fb70')">清空</button></div>
+<div class="short-answer-feedback" id="fb70"></div>
+</div>
+</div>
+
+<!-- ================= 第七章 ================= -->
+<div class="chapter-section">
+<div class="chapter-title">第七章 · 共产主义崇高理想及其最终实现</div>
+
+<div class="question-card">
+<div class="question-text">1. 共产主义社会的根本特征是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q56" value="A" id="q56a"><label for="q56a">A. 消灭私有制</label></div>
+<div class="option-item"><input type="radio" name="q56" value="B" id="q56b"><label for="q56b">B. 实现人的自由而全面的发展</label></div>
+<div class="option-item"><input type="radio" name="q56" value="C" id="q56c"><label for="q56c">C. 物质财富极大丰富</label></div>
+<div class="option-item"><input type="radio" name="q56" value="D" id="q56d"><label for="q56d">D. 国家消亡</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q56','B','fb71','实现人的自由而全面的发展，是共产主义社会的根本特征。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q56','fb71')">重置</button></div>
+<div class="feedback" id="fb71"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 马克思主义经典作家预见未来社会的科学立场和方法是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q57" value="A" id="q57a"><label for="q57a">A. 对未来社会细节进行详尽的规划描绘</label></div>
+<div class="option-item"><input type="radio" name="q57" value="B" id="q57b"><label for="q57b">B. 立足于揭示未来社会的一般特征，而不作详尽的细节描绘</label></div>
+<div class="option-item"><input type="radio" name="q57" value="C" id="q57c"><label for="q57c">C. 主要依靠理性构想和道德设想</label></div>
+<div class="option-item"><input type="radio" name="q57" value="D" id="q57d"><label for="q57d">D. 依据空想社会主义的蓝图进行完善</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q57','B','fb72','马克思主义经典作家立足于揭示未来社会的一般特征，而不作详尽的细节描绘。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q57','fb72')">重置</button></div>
+<div class="feedback" id="fb72"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. “两个必然”揭示的是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q58" value="A" id="q58a"><label for="q58a">A. 共产主义实现的时间和条件</label></div>
+<div class="option-item"><input type="radio" name="q58" value="B" id="q58b"><label for="q58b">B. 资本主义灭亡、共产主义胜利的客观必然性</label></div>
+<div class="option-item"><input type="radio" name="q58" value="C" id="q58c"><label for="q58c">C. 社会主义发展道路的多样性</label></div>
+<div class="option-item"><input type="radio" name="q58" value="D" id="q58d"><label for="q58d">D. 社会主义发展是前进性与曲折性统一</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q58','B','fb73','“两个必然”揭示了资本主义灭亡和共产主义胜利的客观历史必然性。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q58','fb73')">重置</button></div>
+<div class="feedback" id="fb73"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 劳动成为“生活的第一需要”是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q59" value="A" id="q59a"><label for="q59a">A. 社会主义初级阶段的特征</label></div>
+<div class="option-item"><input type="radio" name="q59" value="B" id="q59b"><label for="q59b">B. 共产主义社会高级阶段的特征</label></div>
+<div class="option-item"><input type="radio" name="q59" value="C" id="q59c"><label for="q59c">C. 所有社会形态共有的特征</label></div>
+<div class="option-item"><input type="radio" name="q59" value="D" id="q59d"><label for="q59d">D. 资本主义社会发展后期的特征</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q59','B','fb74','在共产主义社会高级阶段，劳动成为生活的第一需要。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q59','fb74')">重置</button></div>
+<div class="feedback" id="fb74"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">5. 中国特色社会主义共同理想与共产主义远大理想的关系是（ ）<span class="question-type-badge">单选</span></div>
+<div class="options">
+<div class="option-item"><input type="radio" name="q60" value="A" id="q60a"><label for="q60a">A. 二者是完全独立、互不关联的两种理想</label></div>
+<div class="option-item"><input type="radio" name="q60" value="B" id="q60b"><label for="q60b">B. 共同理想是远大理想的必经阶段和具体体现</label></div>
+<div class="option-item"><input type="radio" name="q60" value="C" id="q60c"><label for="q60c">C. 远大理想是共同理想的简单重复</label></div>
+<div class="option-item"><input type="radio" name="q60" value="D" id="q60d"><label for="q60d">D. 实现共同理想就等于实现了共产主义远大理想</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkSingle('q60','B','fb75','中国特色社会主义共同理想是共产主义远大理想在我国现阶段的必经阶段和具体体现。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q60','fb75')">重置</button></div>
+<div class="feedback" id="fb75"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 下列属于共产主义社会基本特征的有（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q61" value="A" id="q61a"><label for="q61a">A. 物质财富极大丰富，消费资料按需分配</label></div>
+<div class="option-item"><input type="checkbox" name="q61" value="B" id="q61b"><label for="q61b">B. 社会关系高度和谐，人们精神境界极大提高</label></div>
+<div class="option-item"><input type="checkbox" name="q61" value="C" id="q61c"><label for="q61c">C. 实现人的自由而全面的发展</label></div>
+<div class="option-item"><input type="checkbox" name="q61" value="D" id="q61d"><label for="q61d">D. 阶级、国家、三大差别归于消亡</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q61',['A','B','C','D'],'fb76','共产主义社会的基本特征。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q61','fb76')">重置</button></div>
+<div class="feedback" id="fb76"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 关于“两个必然”和“两个决不会”，说法正确的有（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q62" value="A" id="q62a"><label for="q62a">A. “两个必然”讲的是历史发展的客观趋势</label></div>
+<div class="option-item"><input type="checkbox" name="q62" value="B" id="q62b"><label for="q62b">B. “两个决不会”讲的是历史趋势实现的条件与长期性</label></div>
+<div class="option-item"><input type="checkbox" name="q62" value="C" id="q62c"><label for="q62c">C. “两个决不会”是对“两个必然”的补充和深化，二者内在统一</label></div>
+<div class="option-item"><input type="checkbox" name="q62" value="D" id="q62d"><label for="q62d">D. “两个决不会”表明共产主义的实现具有不确定性</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q62',['A','B','C'],'fb77','“两个决不会”不是否定“两个必然”，而是对它的补充和深化。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q62','fb77')">重置</button></div>
+<div class="feedback" id="fb77"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 马克思所说的人的自由而全面发展，内涵包括（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q63" value="A" id="q63a"><label for="q63a">A. 人的发展不受社会规律的约束</label></div>
+<div class="option-item"><input type="checkbox" name="q63" value="B" id="q63b"><label for="q63b">B. 摆脱旧式分工的束缚</label></div>
+<div class="option-item"><input type="checkbox" name="q63" value="C" id="q63c"><label for="q63c">C. 人的体力、智力、才能、志趣得到充分发展</label></div>
+<div class="option-item"><input type="checkbox" name="q63" value="D" id="q63d"><label for="q63d">D. 人不再单纯为谋生而劳动</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q63',['B','C','D'],'fb78','人的自由发展依然要遵循社会客观规律。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q63','fb78')">重置</button></div>
+<div class="feedback" id="fb78"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 下列关于共产主义理想的说法，正确的是（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q64" value="A" id="q64a"><label for="q64a">A. 共产主义是现实运动和长远目标相统一的理想</label></div>
+<div class="option-item"><input type="checkbox" name="q64" value="B" id="q64b"><label for="q64b">B. 共产主义不是一蹴而就的，是一个长期的历史过程</label></div>
+<div class="option-item"><input type="checkbox" name="q64" value="C" id="q64c"><label for="q64c">C. 共产主义是纯粹精神层面的空想，无法实践</label></div>
+<div class="option-item"><input type="checkbox" name="q64" value="D" id="q64d"><label for="q64d">D. 新时代推进中国式现代化，就是向着共产主义远大理想迈进的现实实践</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q64',['A','B','D'],'fb79','共产主义既是远大社会理想，也是不断推进的现实运动。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q64','fb79')">重置</button></div>
+<div class="feedback" id="fb79"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">5. 马克思主义与空想社会主义在预见未来社会上的根本区别在于（ ）<span class="question-type-badge">多选</span></div>
+<div class="options">
+<div class="option-item"><input type="checkbox" name="q65" value="A" id="q65a"><label for="q65a">A. 是否坚持科学的立场、观点、方法</label></div>
+<div class="option-item"><input type="checkbox" name="q65" value="B" id="q65b"><label for="q65b">B. 是否立足于社会发展客观规律</label></div>
+<div class="option-item"><input type="checkbox" name="q65" value="C" id="q65c"><label for="q65c">C. 是否找到实现理想社会的现实力量和现实道路</label></div>
+<div class="option-item"><input type="checkbox" name="q65" value="D" id="q65d"><label for="q65d">D. 是否批判资本主义的弊端</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkMulti('q65',['A','B','C'],'fb80','空想社会主义也批判资本主义弊端，但看不到人民群众的历史作用。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q65','fb80')">重置</button></div>
+<div class="feedback" id="fb80"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 实现人的自由而全面的发展，是共产主义社会的根本特征。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q66" value="true" id="q66t"><label for="q66t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q66" value="false" id="q66f"><label for="q66f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q66','true','fb81','实现人的自由而全面的发展，是共产主义社会的根本特征。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q66','fb81')">重置</button></div>
+<div class="feedback" id="fb81"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 马克思主义经典作家主张对未来共产主义社会的方方面面做出细致、具体的细节描绘。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q67" value="true" id="q67t"><label for="q67t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q67" value="false" id="q67f"><label for="q67f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q67','false','fb82','马克思主义经典作家反对凭空构想未来社会的具体细节。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q67','fb82')">重置</button></div>
+<div class="feedback" id="fb82"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. “两个决不会”是对“两个必然”的否定，说明共产主义不一定能够实现。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q68" value="true" id="q68t"><label for="q68t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q68" value="false" id="q68f"><label for="q68f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q68','false','fb83','“两个决不会”不是对“两个必然”的否定，而是说明共产主义实现的条件性与历史长期性。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q68','fb83')">重置</button></div>
+<div class="feedback" id="fb83"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">4. 在共产主义社会高级阶段，劳动不再是谋生的手段，而成为生活的第一需要。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q69" value="true" id="q69t"><label for="q69t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q69" value="false" id="q69f"><label for="q69f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q69','true','fb84','在共产主义社会高级阶段，劳动成为生活的第一需要。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q69','fb84')">重置</button></div>
+<div class="feedback" id="fb84"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">5. 中国特色社会主义共同理想和共产主义远大理想是割裂分开、没有联系的。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q70" value="true" id="q70t"><label for="q70t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q70" value="false" id="q70f"><label for="q70f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q70','false','fb85','中国特色社会主义共同理想与共产主义远大理想是辩证统一的，不能割裂开来。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q70','fb85')">重置</button></div>
+<div class="feedback" id="fb85"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">6. 共产主义既是一种科学的社会理想，同时也是一种现实的、持续推进的运动。<span class="question-type-badge">判断</span></div>
+<div class="tf-options">
+<div class="tf-option"><input type="radio" name="q71" value="true" id="q71t"><label for="q71t">✓ 正确</label></div>
+<div class="tf-option"><input type="radio" name="q71" value="false" id="q71f"><label for="q71f">✗ 错误</label></div>
+</div>
+<div class="action-row"><button class="check-btn" onclick="checkTF('q71','true','fb86','共产主义不只是一种社会理想，同时也是现实的运动。')">✓ 检查答案</button><button class="reset-btn" onclick="resetQ('q71','fb86')">重置</button></div>
+<div class="feedback" id="fb86"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">1. 简述共产主义社会的基本特征。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa16"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa16','fb87','①物质财富极大丰富，消费资料按需分配。②社会关系高度和谐，人们精神境界极大提高。③阶级、国家消亡，三大差别归于消失。④实现人的自由而全面的发展。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa16','fb87')">清空</button></div>
+<div class="short-answer-feedback" id="fb87"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">2. 简述马克思主义经典作家预见未来社会的科学方法。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa17"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa17','fb88','①在揭示人类社会发展一般规律的基础上指明社会发展方向。②在剖析资本主义旧世界的过程中阐发未来新世界的特点。③立足于揭示未来社会一般特征，不作详尽细节描绘。④依靠科学规律而非主观构想设想未来社会。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa17','fb88')">清空</button></div>
+<div class="short-answer-feedback" id="fb88"></div>
+</div>
+
+<div class="question-card">
+<div class="question-text">3. 简述共产主义远大理想与中国特色社会主义共同理想的关系。<span class="question-type-badge">简答</span></div>
+<textarea class="short-answer-input" id="sa18"></textarea>
+<div class="action-row"><button class="check-btn" onclick="showShort('sa18','fb89','①二者是阶段性理想与最终理想的关系，辩证统一。②中国特色社会主义共同理想是共产主义远大理想的必经阶段。③共产主义远大理想是中国特色社会主义共同理想的最终归宿。④坚持共同理想就是朝着远大理想稳步前进。')">✓ 查看参考答案</button><button class="reset-btn" onclick="resetShort('sa18','fb89')">清空</button></div>
+<div class="short-answer-feedback" id="fb89"></div>
+</div>
+</div>
+
+<div class="footer-note">⚡ 点击“检查答案”即时反馈 · 所有题目均附课本依据 · 覆盖第1—7章</div>
+</div>
+
+<script>
+function checkSingle(name, correct, fbId, basis) {
+  const sel = document.querySelector(`input[name="${name}"]:checked`);
+  const fb = document.getElementById(fbId);
+  if (!sel) { fb.className='feedback show'; fb.innerHTML='⚠️ 请先选择一个选项。'; return; }
+  const ok = sel.value === correct;
+  fb.className = 'feedback show ' + (ok ? 'correct' : 'wrong');
+  fb.innerHTML = (ok ? '✅ 回答正确！' : `❌ 回答错误。正确答案是 ${correct}。`) + `<div class="small-ref">📘 ${basis}</div>`;
+}
+function checkMulti(name, correctArr, fbId, basis) {
+  const checked = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(i=>i.value).sort();
+  const correct = [...correctArr].sort();
+  const fb = document.getElementById(fbId);
+  if (checked.length === 0) { fb.className='feedback show'; fb.innerHTML='⚠️ 请至少选择一个选项。'; return; }
+  const ok = JSON.stringify(checked) === JSON.stringify(correct);
+  fb.className = 'feedback show ' + (ok ? 'correct' : 'wrong');
+  fb.innerHTML = (ok ? '✅ 回答正确！' : `❌ 回答错误。正确答案是 ${correctArr.join('、')}。`) + `<div class="small-ref">📘 ${basis}</div>`;
+}
+function checkTF(name, correctVal, fbId, basis) {
+  const sel = document.querySelector(`input[name="${name}"]:checked`);
+  const fb = document.getElementById(fbId);
+  if (!sel) { fb.className='feedback show'; fb.innerHTML='⚠️ 请选择“正确”或“错误”。'; return; }
+  const ok = sel.value === correctVal;
+  fb.className = 'feedback show ' + (ok ? 'correct' : 'wrong');
+  fb.innerHTML = (ok ? '✅ 回答正确！' : `❌ 回答错误。正确答案是“${correctVal==='true'?'正确':'错误'}”。`) + `<div class="small-ref">📘 ${basis}</div>`;
+}
+function showShort(id, fbId, ref) {
+  const v = document.getElementById(id).value.trim();
+  const fb = document.getElementById(fbId);
+  if (!v) { fb.className='short-answer-feedback show'; fb.innerHTML='⚠️ 请先输入你的回答。'; return; }
+  fb.className = 'short-answer-feedback show';
+  fb.innerHTML = `📝 参考答案：<br>${ref}<div class="ref">（可对照自己的表述进行完善）</div>`;
+}
+function resetQ(name, fbId) {
+  document.querySelectorAll(`input[name="${name}"]`).forEach(i=>i.checked=false);
+  const fb = document.getElementById(fbId);
+  fb.className = 'feedback'; fb.innerHTML = '';
+}
+function resetShort(id, fbId) {
+  document.getElementById(id).value = '';
+  const fb = document.getElementById(fbId);
+  fb.className = 'short-answer-feedback'; fb.innerHTML = '';
+}
+</script>
+</body>
+</html>
